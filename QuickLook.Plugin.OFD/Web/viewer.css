@@ -1,0 +1,106 @@
+* {
+    box-sizing: border-box;
+}
+
+html, body {
+    margin: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    font-family: "Microsoft YaHei", "SimSun", sans-serif;
+}
+
+#toolbar {
+    height: 44px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    background: #f1f1f1;
+    border-bottom: 1px solid #ccc;
+    color: #222;
+}
+
+button {
+    min-width: 54px;
+    height: 29px;
+    border: 1px solid #bbb;
+    border-radius: 3px;
+    background: #fff;
+    cursor: pointer;
+}
+
+    button:hover {
+        background: #e8e8e8;
+    }
+
+    button:disabled {
+        color: #999;
+        cursor: default;
+    }
+
+#pageInfo {
+    min-width: 66px;
+    text-align: center;
+    font-size: 13px;
+}
+
+.separator {
+    width: 1px;
+    height: 22px;
+    background: #ccc;
+    margin: 0 5px;
+}
+
+#viewport {
+    width: 100%;
+    height: calc(100% - 44px);
+    overflow: auto;
+    background: #777;
+    padding: 20px;
+}
+
+#pageHost {
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    min-height: 100%;
+}
+
+#pageImage {
+    display: block;
+    background: white;
+    box-shadow: 0 2px 12px #2228;
+    max-width: none;
+}
+
+#error {
+    color: white;
+    padding: 24px;
+}
+
+@media print {
+    /* 隐藏工具栏 */
+    #toolbar {
+        display: none !important;
+    }
+
+    /* 去除页面背景 */
+    html, body {
+        margin: 0 !important;
+        padding: 0 !important;
+        background: white !important;
+    }
+
+    /* 打印时不显示非当前页面 */
+    .page {
+        display: block !important;
+        page-break-after: always;
+        break-after: page;
+    }
+
+    svg {
+        max-width: 100%;
+        height: auto;
+    }
+}

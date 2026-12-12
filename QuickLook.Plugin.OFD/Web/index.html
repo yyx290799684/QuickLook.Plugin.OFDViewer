@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>OFD 预览</title>
+  <link rel="stylesheet" href="viewer.css">
+</head>
+<body>
+    <header id="toolbar">
+        <button id="prev">上一页</button>
+        <span id="pageInfo">加载中…</span>
+        <button id="next">下一页</button>
+        <span class="separator"></span>
+        <button id="zoomOut">－</button>
+        <button id="zoomIn">＋</button>
+        <button id="fit">适应窗口</button>
+        <button id="printBtn" title="打印 OFD 文档">🖨 打印</button>
+    </header>
+  <main id="viewport"><div id="pageHost"></div></main>
+  <script src="viewer.js"></script>
+</body>
+</html>
