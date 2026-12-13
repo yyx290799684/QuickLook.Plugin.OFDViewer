@@ -1,11 +1,12 @@
 using Microsoft.Web.WebView2.Core;
+using QuickLook.Plugin.OFD.Core;
+using QuickLook.Plugin.OFD.Signatures;
 using System;
 using System.IO;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows;
 using System.Windows.Controls;
-using QuickLook.Plugin.OFD.Core;
 
 namespace QuickLook.Plugin.OFD
 {
@@ -28,6 +29,25 @@ namespace QuickLook.Plugin.OFD
             _ofdPath = path;
             if (_webViewReady && !_started)
                 StartConversion();
+
+
+
+
+        }
+
+        private async void GetSignature(string ofdPath)
+        {
+            await Task.Delay(2000);
+            var verifier = new OFDSignatureService();
+            OFDVerificationSummary summary = verifier.VerifyFile(_ofdPath);
+
+
+            string json = OFDSignatureJson.Serialize(summary);
+
+            string script = "renderSignatureInfo(" + json + ");";
+            File.WriteAllText(Path.Combine("C:\\Users\\yyx\\Desktop", "signature.json"), json, Encoding.UTF8);
+            await Browser.ExecuteScriptAsync(script);
+
         }
 
         private async void OnLoaded(object sender, RoutedEventArgs e)
@@ -51,7 +71,6 @@ namespace QuickLook.Plugin.OFD
         {
             if (_started) return;
             _started = true;
-
             try
             {
                 // 解压和 SVG 转换放在线程池，避免阻塞 QuickLook UI。
@@ -62,6 +81,9 @@ namespace QuickLook.Plugin.OFD
                     "ofd-preview.local", _workDirectory,
                     CoreWebView2HostResourceAccessKind.DenyCors);
                 Browser.CoreWebView2.Navigate("https://ofd-preview.local/index.html");
+
+                GetSignature(_ofdPath);
+
             }
             catch (Exception ex)
             {

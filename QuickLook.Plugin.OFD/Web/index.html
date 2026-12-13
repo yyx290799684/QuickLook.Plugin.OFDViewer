@@ -17,8 +17,35 @@
         <button id="zoomIn">＋</button>
         <button id="fit">适应窗口</button>
         <button id="printBtn" title="打印 OFD 文档">🖨 打印</button>
+        <button id="signatureStatusButton"
+                class="toolbar-button signature-status-button"
+                type="button"
+                title="查看数字签名详情">
+            <span id="signatureStatusDot"
+                  class="signature-status-dot"></span>
+            <span id="signatureStatusText">签名：检测中</span>
+        </button>
     </header>
-  <main id="viewport"><div id="pageHost"></div></main>
-  <script src="viewer.js"></script>
+    <div id="signatureDetailPanel"
+         class="signature-detail-panel"
+         style="display:none;">
+
+        <div class="signature-detail-header">
+            <strong>数字签名验证详情</strong>
+
+            <button id="signatureDetailClose"
+                    type="button"
+                    class="signature-close-button"
+                    title="关闭">
+                ×
+            </button>
+        </div>
+
+        <div id="signatureDetailContent"
+             class="signature-detail-content">
+        </div>
+    </div>
+    <main id="viewport"><div id="pageHost"></div></main>
+    <script src="viewer.js"></script>
 </body>
 </html>
